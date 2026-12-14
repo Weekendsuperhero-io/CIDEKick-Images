@@ -8,6 +8,6 @@ Before it was published here, SideKick installed nftables and dnsmasq from Alpin
 gateway started on a Mac without them, so a slow or unreachable mirror stopped every job. With them in the image,
 the gateway needs nothing from the internet to start.
 
-- Base: `alpine:3.22`, pinned by digest, brought up to date with Alpine's fixes when the image is built.
+- Base: `alpine:3.25`, pinned by digest, brought up to date with Alpine's fixes when the image is built.
 - Added: `nftables`, `dnsmasq`, and what they need.
 - Platform: `linux/arm64`, for VMs on Apple silicon.

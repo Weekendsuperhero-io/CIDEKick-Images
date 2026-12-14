@@ -1,8 +1,8 @@
 # The gateway SideKick runs in front of every job VM: Linux's firewall (nftables) and a small name server
 # (dnsmasq) on Alpine, nothing more. SideKick starts it with its own script; the image has no entry point.
 #
-# Alpine 3.22 as Docker publishes it, pinned by digest, from Google's mirror of Docker Hub.
-FROM mirror.gcr.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+# Alpine 3.25 as Docker publishes it, pinned by digest, from Google's mirror of Docker Hub.
+FROM mirror.gcr.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # Alpine's own signed packages, the base's brought up to date with Alpine's fixes first. apk checks each
 # signature as it installs.
