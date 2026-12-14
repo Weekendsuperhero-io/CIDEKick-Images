@@ -12,7 +12,7 @@ installed=$1
 out=$2
 # Alpine keeps every source file it builds from; abuild tries this copy first. Upstream links go stale (ncurses'
 # snapshots move), and this is the exact file Alpine used. The recipe's sha512 sums are checked either way.
-export DISTFILES_MIRROR="${DISTFILES_MIRROR:-https://distfiles.alpinelinux.org/distfiles/v3.22}"
+export DISTFILES_MIRROR="${DISTFILES_MIRROR:-https://distfiles.alpinelinux.org/distfiles/v3.25}"
 
 apk add --no-cache --quiet abuild git
 mkdir -p "$out"
