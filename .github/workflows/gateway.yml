@@ -19,7 +19,7 @@ concurrency:
   group: gateway-${{ github.ref }}
 
 env:
-  IMAGE: ghcr.io/weekendsuperhero-io/sidekick-gateway
+  IMAGE: ghcr.io/weekendsuperhero-io/cidekick-gateway
   ALPINE: mirror.gcr.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 jobs:
@@ -74,7 +74,7 @@ jobs:
             echo "$reference"
             echo '```'
             echo
-            echo "SideKick pins it by that digest. packages.txt lists every package in it with its licence;"
+            echo "CIDEKick pins it by that digest. packages.txt lists every package in it with its licence;"
             echo "gateway-sources.tar.gz holds each package's build recipe and source, as Alpine built it."
           } > notes.md
           gh release create "$release" packages.txt gateway-sources.tar.gz --title "Gateway $version (build $GITHUB_RUN_NUMBER)" --notes-file notes.md
