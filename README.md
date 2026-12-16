@@ -1,11 +1,11 @@
-# SideKick Images
+# CIDEKick Images
 
-The Linux images [SideKick](https://github.com/Weekendsuperhero-io/SideKick) runs, built here in the open and
+The Linux images [CIDEKick](https://github.com/Weekendsuperhero-io/CIDEKick) runs, built here in the open and
 published free to GitHub's container registry, `ghcr.io/weekendsuperhero-io`.
 
 | Image | What it is | Built from |
 |---|---|---|
-| [`sidekick-gateway`](gateway/) | The network gateway in front of every job VM: Linux's firewall and a small name server | [`gateway/GatewayDockerfile`](gateway/GatewayDockerfile) |
+| [`cidekick-gateway`](gateway/) | The network gateway in front of every job VM: Linux's firewall and a small name server | [`gateway/GatewayDockerfile`](gateway/GatewayDockerfile) |
 
 ## Sources and licences
 
@@ -24,12 +24,12 @@ and publishes the image.
 Each image is tagged with its version and `latest`. The gateway's version is the Alpine release it's built on:
 
 ```
-ghcr.io/weekendsuperhero-io/sidekick-gateway:3.25.0
-ghcr.io/weekendsuperhero-io/sidekick-gateway:latest
+ghcr.io/weekendsuperhero-io/cidekick-gateway:3.25.0
+ghcr.io/weekendsuperhero-io/cidekick-gateway:latest
 ```
 
 A rebuild on the same version, for Alpine's fixes, moves both tags; each build keeps its own release and sources.
-SideKick pins the image by the digest its release names, so it runs exactly what was published.
+CIDEKick pins the image by the digest its release names, so it runs exactly what was published.
 
 The files in this repository (the Dockerfiles, the script and the workflows) are under the [MIT licence](LICENSE).
 The software inside each image keeps its own licence, listed in that image's `packages.txt`.
