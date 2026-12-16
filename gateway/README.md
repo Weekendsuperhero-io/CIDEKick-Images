@@ -1,4 +1,4 @@
-# sidekick-gateway
+# cidekick-gateway
 
 Alpine Linux with Linux's firewall (nftables) and a small name server (dnsmasq), and nothing else. SideKick runs
 it in a small VM between its job VMs and the internet: jobs reach the internet through it, and never the Mac, its
