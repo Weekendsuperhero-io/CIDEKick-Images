@@ -24,7 +24,7 @@ and publishes the image.
 Each image is tagged with its version and `latest`. The gateway's version is the Alpine release it's built on:
 
 ```
-ghcr.io/weekendsuperhero-io/cidekick-gateway:3.25.0
+ghcr.io/weekendsuperhero-io/cidekick-gateway:3.25.1
 ghcr.io/weekendsuperhero-io/cidekick-gateway:latest
 ```
 
