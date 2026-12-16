@@ -66,6 +66,7 @@ jobs:
           done
           reference=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$version")
           # A rebuild on the same Alpine release moves its tags; each build keeps its own release and sources.
+          # The release's tag is put on the commit that was built, not on whatever main has reached by then.
           release="gateway-$version-$GITHUB_RUN_NUMBER"
           {
             echo "The gateway image on Alpine $version, build $GITHUB_RUN_NUMBER from ${GITHUB_SHA::7}, tagged \`$version\` and \`latest\`:"
@@ -77,6 +78,6 @@ jobs:
             echo "CIDEKick pins it by that digest. packages.txt lists every package in it with its licence;"
             echo "gateway-sources.tar.gz holds each package's build recipe and source, as Alpine built it."
           } > notes.md
-          gh release create "$release" packages.txt gateway-sources.tar.gz --title "Gateway $version (build $GITHUB_RUN_NUMBER)" --notes-file notes.md
+          gh release create "$release" packages.txt gateway-sources.tar.gz --target "$GITHUB_SHA" --title "Gateway $version (build $GITHUB_RUN_NUMBER)" --notes-file notes.md
           echo "### Published" >> "$GITHUB_STEP_SUMMARY"
           echo "\`$reference\`" >> "$GITHUB_STEP_SUMMARY"

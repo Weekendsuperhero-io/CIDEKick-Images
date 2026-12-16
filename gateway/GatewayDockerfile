@@ -1,5 +1,5 @@
 # The gateway CIDEKick runs in front of every job VM: Linux's firewall (nftables) and a small name server
-# (dnsmasq) on Alpine, nothing more. SideKick starts it with its own script; the image has no entry point.
+# (dnsmasq) on Alpine, nothing more. CIDEKick starts it with its own script; the image has no entry point.
 #
 # Alpine 3.25 as Docker publishes it, pinned by digest, from Google's mirror of Docker Hub.
 FROM mirror.gcr.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
