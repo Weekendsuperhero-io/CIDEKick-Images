@@ -51,7 +51,7 @@ jobs:
             dnsmasq --port=5300 --no-resolv --no-hosts --address=/site.example/198.51.100.10
             dnsmasq --pid-file=/tmp/second.pid --listen-address=127.0.0.2 --bind-interfaces --no-resolv --no-hosts \
               --server=127.0.0.1#5300 --nftset=/site.example/4#inet#try#found
-            nslookup site.example 127.0.0.2
+            nslookup -type=a site.example 127.0.0.2
             nft list set inet try found | tee /dev/stderr | grep -q 198.51.100.10
           '
 
