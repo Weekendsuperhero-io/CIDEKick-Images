@@ -40,6 +40,21 @@ jobs:
       - name: Check it has what the gateway runs
         run: docker run --rm gateway:build sh -c 'command -v nft && command -v dnsmasq && command -v sysctl && nft --version && dnsmasq --version | head -1'
 
+      # dnsmasq answers for one name, and the address has to be in the firewall's set once it has. In a container of
+      # its own, which may change its own firewall and nothing else.
+      - name: Check its name server fills the firewall's sets
+        run: |
+          docker run --rm --cap-add NET_ADMIN gateway:build sh -euc '
+            dnsmasq --version | grep -q " nftset "
+            nft add table inet try
+            nft "add set inet try found { type ipv4_addr; }"
+            dnsmasq --port=5300 --no-resolv --no-hosts --address=/site.example/198.51.100.10
+            dnsmasq --pid-file=/tmp/second.pid --listen-address=127.0.0.2 --bind-interfaces --no-resolv --no-hosts \
+              --server=127.0.0.1#5300 --nftset=/site.example/4#inet#try#found
+            nslookup site.example 127.0.0.2
+            nft list set inet try found | tee /dev/stderr | grep -q 198.51.100.10
+          '
+
       - name: List its packages
         run: |
           docker run --rm gateway:build apk list --installed | sort > packages.txt

@@ -5,8 +5,9 @@
 FROM mirror.gcr.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # Alpine's own signed packages, the base's brought up to date with Alpine's fixes first. apk checks each
-# signature as it installs.
-RUN apk upgrade --no-cache && apk add --no-cache nftables dnsmasq
+# signature as it installs. dnsmasq is Alpine's build of it that can put the addresses it answers with in the
+# firewall's sets (--nftset); the plain package can't.
+RUN apk upgrade --no-cache && apk add --no-cache nftables dnsmasq-dnssec-nftset
 
 LABEL org.opencontainers.image.title="CIDEKick gateway" \
       org.opencontainers.image.description="Alpine Linux with nftables and dnsmasq: the network gateway CIDEKick runs in front of its job VMs." \
